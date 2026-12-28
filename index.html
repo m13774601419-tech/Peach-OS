@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peach OS · 成长手记</title>
+<meta name="theme-color" content="#1d2a45">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}
+body{background:#f4f5f8;color:#202b40;margin:auto;max-width:1100px;padding:24px;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+b{font-size:21px}
+b i{display:inline-block;background:#ff9779;border-radius:50% 5% 50% 50%;width:19px;height:19px;transform:rotate(-18deg);margin-right:9px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #dce1eb;background:white;padding:8px 12px;border-radius:10px;min-width:0}
+button{cursor:pointer}
+button:hover{border-color:#4663af}
+button:focus-visible,input:focus,textarea:focus{outline:2px solid #849ee2}
+section{background:#1d2a45;color:white;border-radius:22px;margin:22px 0;padding:24px}
+section button{background:#34415d;border:none}
+h1,h2{margin:0}
+h1{font-size:24px}
+h2{font-size:18px;margin-bottom:12px}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px}
+#week button{padding:9px 0;font-size:13px}
+#week strong{display:block;font-size:19px}
+#week .active{background:#ffc1a9;color:#202b40}
+em{display:block;font-style:normal;letter-spacing:2px;font-size:10px;color:#79d9b4}
+.active em{color:#213757}
+main,#stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#stats{grid-template-columns:repeat(4,1fr);margin:12px 0 20px}
+article,#stats div{border:1px solid #e4e8ef;border-radius:18px;padding:20px;background:white;min-width:0}
+#stats div{padding:12px 18px;color:#576780;font-size:13px}
+#stats strong{font-size:23px;color:#202b40;display:block}
+label,small,footer{color:#627189;font-size:13px}
+input,textarea{background:#f8f9fc}
+article input:not([type=checkbox]),textarea{width:100%;display:block;margin:5px 0 10px;font-size:16px}
+label{flex:1;min-width:0}
+textarea{resize:vertical;min-height:94px}
+#journal{min-height:186px}
+footer{margin:18px 0}
+#status{color:#26695a}
+#sets .line{display:grid;grid-template-columns:2fr 1fr 1fr 34px;gap:5px}
+#sets button{padding:6px}
+#sets input{padding:8px 5px}
+h2 span{color:#7185bd;font-size:13px;margin-right:10px}
+@media(max-width:680px){body{padding:12px}
+section{padding:14px}
+main{grid-template-columns:1fr}
+#stats{grid-template-columns:1fr 1fr;gap:8px}
+article{padding:15px}
+#week{gap:3px}
+em{letter-spacing:0}
+nav{gap:5px}
+button{padding:7px 9px}}
+section{background:linear-gradient(115deg,#172640,#283b5d);position:relative;isolation:isolate;overflow:hidden}
+.sky{position:absolute;left:24%;top:0;width:38%;height:91px;z-index:-1;pointer-events:none}
+#week button{background:#ffffff12;color:#f5f8ff;border:1px solid #ffffff0a}
+#week button:hover,section nav button:hover{background:#ffffff32}
+#week button.active{background:#ffbfaa;color:#292f45}
+#week em{display:flex;justify-content:center;gap:4px;margin:6px 0 4px}
+#week i,.legend i{width:6px;height:6px;border-radius:50%;background:#ffffff38;display:inline-block}
+#week .active i{background:#523e4a40}
+#week i.done,.legend i{background:var(--tone)}
+#week .active i.done{background:var(--ink)}
+.legend{display:flex;gap:18px;justify-content:center;margin-top:15px;font-size:12px;color:#e0e6f5}
+.legend i{margin:0 5px 2px 0}
+#stats div{position:relative}
+#stats svg{position:absolute;right:15px;top:calc(50% - 18px);padding:8px;border-radius:12px;background:var(--pale);color:var(--ink);width:36px;height:36px}
+#stats strong{font-size:25px}
+h2 span{padding:4px 7px;background:var(--pale);color:var(--ink);border-radius:7px}
+article,#stats div{box-shadow:0 3px 12px #26355404}
+#date{width:150px;min-height:40px}
+#prev,#next{min-width:38px}
+button{touch-action:manipulation}
+#status{font-size:13px}
+input:invalid{border-color:#c34a38}
+#add{color:#294f86;font-weight:600}
+input[type=checkbox]{accent-color:#26436a}
+@media(max-width:850px){.sky{left:18%;width:30%}}
+@media(max-width:680px){.sky{left:auto;right:8px;top:-15px;width:51%}
+section nav{width:100%;flex-wrap:nowrap}
+#date{flex:1;width:0;padding:7px 4px}
+#stats div{padding:10px 12px}
+#stats svg{right:10px;top:auto;bottom:12px;width:30px;height:30px;padding:6px}
+#week em{gap:3px}
+#week i{width:5px;height:5px}
+.legend{gap:12px}
+header b{font-size:19px}
+header nav{font-size:13px}}
+</style>
+<header><b><i></i>Peach OS</b><nav><button id="backup">导出备份</button><button id="restore">导入备份</button><input hidden id="file" type="file" accept=".json"></nav></header>
+<section>
+<svg class="sky" viewBox="0 0 360 90" aria-hidden="true" fill="none">
+<circle cx="184" cy="45" r="27" fill="#ffb9a1"/><circle cx="184" cy="45" r="35" stroke="#ffb9a1" stroke-opacity=".18"/>
+<path d="M20 77L93 39L127 56L156 42L215 66L275 39L342 75V90H20Z" fill="#465d7c"/>
+<path d="M0 65Q42 42 93 57T186 63T280 59T360 68V90H0Z" fill="#304767"/>
+<path d="M0 72Q57 87 124 66T249 67T360 65V90H0Z" fill="#223454"/>
+<path d="M118 26h6m-3-3v6M248 21h7m-3.5-3.5v7M75 38h4m-2-2v4" stroke="#ffe9cb" stroke-linecap="round"/>
+</svg>
+<div class="line"><h1>成长手记</h1><nav><button id="prev" aria-label="上一周">‹</button><input id="date" type="date" aria-label="选择日期" style="color:#202b40"><button id="next" aria-label="下一周">›</button><button id="today">今天</button></nav></div><div id="week"></div><div class="legend" id="legend"></div></section>
+<div class="line"><b id="month"></b><small id="status" role="status"></small></div><div id="stats"></div>
+<main id="editor">
+<article><h2><span>01</span>阅读与学习</h2><div class="line"><label style="flex:2">书名或主题<input id="book" placeholder="正在读什么？"></label><label>分钟<input id="reading" type="number" min="0" max="1440"></label></div><label>进度与感悟<textarea id="notes" placeholder="读到哪一页？哪句话让你停了下来？"></textarea></label></article>
+<article><h2><span>02</span>多邻国英语</h2><div class="line"><label>学习分钟<input id="english" type="number" min="0" max="1440"></label><label>英语分数（手动）<input id="score" type="number" min="0"></label></div><label>今日表达<textarea id="words" placeholder="写下一句今天学会的英语。"></textarea></label></article>
+<article><div class="line"><h2><span>03</span>力量训练</h2><label style="flex:none"><input id="rest" type="checkbox"> 休息日</label></div><div id="training"><small>每行一组 · 动作 / 重量（kg） / 次数</small><div id="sets"></div><button id="add">＋ 添加一组</button></div></article>
+<article><h2><span>04</span>日记</h2><label>留给未来的自己<textarea id="journal" placeholder="今天发生了什么？当时你怎么想？"></textarea></label></article>
+</main><footer>记录仅保存在当前浏览器，清理数据前请导出备份。<small>Peach OS · v0.1</small></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fields=['book','reading','notes','english','score','words','journal'];
+const key='peach-os-v1', iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const categories=[
+ ['阅读','#ffb79a','#9f4021','#fff0e9','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'],
+ ['英语','#89ddc4','#16675b','#e0f6ee','M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M7 9h10M7 13h6'],
+ ['训练','#96c7ff','#2d5a9d','#e8f2ff','M1 10v4M4 6h3v12H4zM7 12h10M17 6h3v12h-3zM23 10v4'],
+ ['日记','#cfbafa','#674c9c','#f1ebff','M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M13 20h8']
+];
+const palette=i=>'--tone:'+categories[i][1]+';--ink:'+categories[i][2]+';--pale:'+categories[i][3];
+$('legend').innerHTML=categories.map(([name],i)=>'<span><i style="'+palette(i)+'"></i>'+name+'</span>').join('');
+document.querySelectorAll('article').forEach((el,i)=>el.style.cssText=palette(i));
+let data={}, day=iso(new Date()), dirty=false;
+function readData(){return JSON.parse(localStorage.getItem(key)||'{}')}
+try{data=readData()}catch{$('status').textContent='无法读取记录，请检查浏览器存储设置';throw Error('Storage unavailable')}
+function flags(d={}){
+return [!!(+d.reading||d.notes?.trim()),!!(+d.english||d.words?.trim()),!d.rest&&!!d.sets?.some(s=>s[0].trim()&&+s[2]>0),!!d.journal?.trim()]
+}
+function offset(n){let t=new Date(day+'T12:00:00');t.setDate(t.getDate()+n);return iso(t)}
+function summary(){
+const start=(new Date(day+'T12:00:00').getDay()+6)%7;
+$('week').replaceChildren();
+Array.from('一二三四五六日').forEach((w,i)=>{
+const k=offset(i-start), b=document.createElement('button');
+b.innerHTML='周'+w+'<strong>'+Number(k.slice(-2))+'</strong><em>'+flags(data[k]).map((v,j)=>'<i class="'+(v?'done':'')+'" style="'+palette(j)+'"></i>').join('')+'</em>';
+b.title=k+' '+(flags(data[k]).map((v,i)=>v?categories[i][0]:'').filter(Boolean).join('、')||'暂无记录');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(k===day));b.onclick=()=>show(k);b.className=k===day?'active':'';$('week').append(b)
+});
+const m=day.slice(0,7), rows=Object.keys(data).filter(k=>k.startsWith(m)).map(k=>data[k]);
+$('month').textContent=Number(m.slice(-2))+' 月记录';
+$('stats').innerHTML=['阅读 · 分钟','英语 · 分钟','训练 · 天','日记 · 篇'].map((s,i)=>'<div style="'+palette(i)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+categories[i][4]+'"/></svg>'+s+'<strong>'+rows.reduce((a,d)=>a+(i<2?Number(d[fields[i?3:1]]||0):Number(flags(d)[i])),0)+'</strong></div>').join('')
+}
+function addSet(s=['','','']){
+const row=document.createElement('div');row.className='line';
+row.innerHTML='<input aria-label="动作" placeholder="动作"><input aria-label="重量" type="number" min="0" step="any" placeholder="kg"><input aria-label="次数" type="number" min="1" placeholder="次"><button aria-label="移除本组">×</button>';
+row.querySelectorAll('input').forEach((e,i)=>e.value=s[i]);row.lastChild.onclick=()=>{row.remove();save()};$('sets').append(row)
+}
+function show(k){
+if(!/^\d{4}-\d\d-\d\d$/.test(k)||dirty){$('date').value=day;return}
+day=k;$('date').value=k;const d=data[k]||{};
+fields.forEach(f=>$(f).value=d[f]||'');$('rest').checked=!!d.rest;$('training').hidden=!!d.rest;
+$('sets').replaceChildren();(d.sets?.length?d.sets:[['','','']]).forEach(addSet);summary();$('status').textContent=data[k]?'已载入本地记录':'填写后自动保存'
+}
+function save(){
+if($('rest').checked&&$('sets').querySelector('input:invalid'))$('rest').checked=false;
+$('training').hidden=$('rest').checked;
+dirty=true;
+if($('editor').querySelector('input:invalid')){$('status').textContent='数值无效，尚未保存';return}
+const d=Object.fromEntries(fields.map(f=>[f,$(f).value]));d.rest=$('rest').checked;d.sets=Array.from($('sets').children,r=>Array.from(r.querySelectorAll('input'),e=>e.value));
+const empty=!fields.some(f=>d[f])&&!d.rest&&!d.sets.some(row=>row.some(Boolean));
+if(empty)delete data[day];else data[day]=d;
+try{localStorage.setItem(key,JSON.stringify(data));dirty=false;$('status').textContent=empty?'填写后自动保存':'✓ 已保存在本机'}catch{$('status').textContent='保存失败，请导出备份'}summary()
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==key||dirty)return;
+ try{data=readData();show(day)}catch{$('status').textContent='读取其他标签页的记录失败'}
+});
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+$('editor').oninput=save;$('date').onchange=e=>show(e.target.value);$('today').onclick=()=>show(iso(new Date()));$('prev').onclick=()=>show(offset(-7));$('next').onclick=()=>show(offset(7));
+$('add').onclick=()=>{const r=$('sets').lastChild;addSet(r?[r.children[0].value,r.children[1].value,'']:undefined);save()};
+$('backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,data})],{type:'application/json'}));a.download='Peach-OS-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+try{const obj=JSON.parse(await e.target.files[0].text());
+if(dirty||obj.version!==1||!obj.data||Array.isArray(obj.data)||typeof obj.data!=='object'||!Object.entries(obj.data).every(([k,d])=>/^\d{4}-\d\d-\d\d$/.test(k)&&fields.every(f=>typeof d[f]==='string')&&typeof d.rest==='boolean'&&Array.isArray(d.sets)&&d.sets.every(s=>Array.isArray(s)&&s.length===3&&s.every(v=>typeof v==='string'))))throw Error();
+if(confirm('合并备份？相同日期将使用备份中的记录。')){const merged={...readData(),...obj.data};localStorage.setItem(key,JSON.stringify(merged));data=merged;show(day)}
+}catch{alert('未能导入，请检查备份格式、未保存内容和浏览器空间。')}finally{e.target.value=''}
+};show(day)
+</script></html>
